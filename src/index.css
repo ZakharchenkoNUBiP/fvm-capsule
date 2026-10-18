@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap&subset=cyrillic');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+
+  --color-brand: #0a4bb8;
+  --color-brand-dark: #06358a;
+  --color-ink: #0f1b3d;
+  --color-muted: #5b6684;
+  --color-surface: #f3f6ff;
+  --color-tint: #e3e9ff;
+  --color-accent: #8a3a0f;
+  --color-accent-soft: #fde3d3;
+}
+
+body {
+  @apply font-sans text-ink antialiased;
+  min-height: 100vh;
+  background-color: #eaf2ff;
+  overflow-x: hidden;
+}
+
+/* Фон окремим шаром: працює і на iPhone */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(900px 520px at 12% -8%, rgba(255, 255, 255, 0.95), transparent 65%),
+    radial-gradient(800px 520px at 100% 8%, rgba(10, 75, 184, 0.09), transparent 60%),
+    radial-gradient(700px 500px at 0% 100%, rgba(10, 75, 184, 0.07), transparent 60%),
+    linear-gradient(180deg, #e6f0ff 0%, #f0f6ff 45%, #e8f1ff 100%);
+}
+
+h1, h2, h3 { @apply font-serif; }
+
+/* iPhone не збільшуватиме сторінку при натисканні на поле */
+@media (max-width: 640px) {
+  input, select, textarea { font-size: 16px; }
+}
